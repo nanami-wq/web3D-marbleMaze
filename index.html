@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D 滚珠迷宫 · Three.js</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='.9em' font-size='52'%3E🔮%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- ============ HUD ============ -->
+  <div id="hud" class="hidden">
+    <div class="panel" id="panel-left">
+      <div class="row"><span class="label">关卡</span><span id="hud-level">1 / 6</span></div>
+      <div class="row"><span class="label">时间</span><span id="hud-time">0.0</span></div>
+      <div class="row"><span class="label">星星</span><span id="hud-stars">★ 0 / 2</span></div>
+    </div>
+
+    <div class="panel" id="panel-right">
+      <div class="row"><span class="label">音效 M</span><span id="hud-sound">开</span></div>
+    </div>
+
+    <button id="btn-pause" type="button" aria-label="暂停游戏">Ⅱ 暂停</button>
+
+    <div id="tilt-meter" aria-hidden="true">
+      <div class="meter-ring"><span id="tilt-dot"></span></div>
+      <b id="tilt-mode">硬核 · C 回正</b>
+    </div>
+
+    <div id="touch-hint">拖动屏幕倾斜棋盘</div>
+  </div>
+
+  <!-- ============ 主菜单 / 弹窗 ============ -->
+  <div id="screen" class="menu-screen">
+    <main class="menu" id="menu" aria-label="游戏主界面">
+      <div class="menu-heading">
+        <span class="eyebrow">TOON MARBLE · 01</span>
+        <h1>3D 滚珠迷宫</h1>
+        <p>倾斜棋盘，把钢珠滚到金色终点。</p>
+      </div>
+      <nav class="menu-actions" aria-label="主菜单">
+        <button id="btn-start" type="button" class="menu-button primary">开始游戏 <span>▶</span></button>
+        <button id="btn-mode" type="button" class="menu-button"><span id="mode-label">操作：硬核</span><span>⚙</span></button>
+        <button id="btn-help" type="button" class="menu-button">玩法说明 <span>?</span></button>
+        <button id="btn-clear" type="button" class="menu-button">清除进度 <span>⌫</span></button>
+      </nav>
+      <p class="menu-record" id="record-line"></p>
+    </main>
+    <section id="card" class="card hidden" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1"></section>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
